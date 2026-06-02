@@ -1,0 +1,18 @@
+project_id = "acgrcotimbivjjtyalux"
+
+[functions.generate-caption]
+verify_jwt = true
+
+[functions.social-oauth-start]
+verify_jwt = true
+
+[functions.social-oauth-callback]
+verify_jwt = false
+
+[functions.social-disconnect]
+verify_jwt = true
+
+# Authorized manually inside the function via x-cron-secret (pg_cron) or a user
+# JWT (manual "publish now"), so platform JWT verification is disabled.
+[functions.publish-scheduled-posts]
+verify_jwt = false
